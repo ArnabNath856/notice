@@ -1,0 +1,206 @@
+```html id="fullpro1"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Security</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background: radial-gradient(circle at center, #020202, #000);
+  color:#00ff9f;
+  font-family: 'Courier New', monospace;
+  overflow:hidden;
+}
+
+/* center layout */
+.screen {
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+
+/* glass card */
+.card {
+  background: rgba(0,0,0,0.7);
+  border:1px solid rgba(0,255,150,0.3);
+  padding:30px;
+  border-radius:15px;
+  backdrop-filter: blur(10px);
+  box-shadow:0 0 30px rgba(0,255,150,0.2);
+  width:90%;
+  max-width:400px;
+}
+
+/* glitch text */
+.glitch {
+  font-size:28px;
+  margin-bottom:15px;
+  animation: glitch 0.15s infinite;
+}
+
+@keyframes glitch {
+  0%{transform:translate(1px,0)}
+  50%{transform:translate(-1px,1px)}
+  100%{transform:translate(0,-1px)}
+}
+
+/* progress */
+.progress {
+  width:100%;
+  height:12px;
+  background:#111;
+  border-radius:10px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.bar {
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg,#00ff9f,#00ffa2);
+  transition:0.3s;
+}
+
+/* button */
+button {
+  padding:12px 20px;
+  border:none;
+  border-radius:8px;
+  background:#ff3b3b;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* video */
+video {
+  margin-top:10px;
+  border-radius:10px;
+  width:100%;
+}
+
+/* hidden */
+.hidden { display:none; }
+</style>
+</head>
+
+<body onclick="goFullScreen()">
+
+<div class="screen" id="start">
+  <div class="card">
+    <h2>🔐 Secure Access Required</h2>
+    <p>Tap anywhere to continue</p>
+  </div>
+</div>
+
+<div class="screen hidden" id="scan">
+  <div class="card">
+    <div class="glitch">Scanning System...</div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p id="status">Initializing...</p>
+  </div>
+</div>
+
+<div class="screen hidden" id="hack">
+  <div class="card">
+    <div class="glitch">⚠ SYSTEM BREACHED</div>
+    <video id="cam" autoplay></video>
+    <p id="count">10</p>
+    <button onclick="stop(event)">STOP</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="final">
+  <div class="card">
+    <h1>😂 April Fool!</h1>
+    <p>You got pranked 😎</p>
+  </div>
+</div>
+
+<audio id="sound" src="https://www.soundjay.com/button/beep-10.wav"></audio>
+
+<script>
+let progress = 0;
+let time = 10;
+
+function goFullScreen(){
+  let el = document.documentElement;
+  if(el.requestFullscreen){
+    el.requestFullscreen();
+  }
+  startScan();
+}
+
+function startScan(){
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("scan").classList.remove("hidden");
+
+  let interval = setInterval(()=>{
+    progress += 8;
+    document.getElementById("bar").style.width = progress + "%";
+    document.getElementById("status").innerText = "Scanning files... " + progress + "%";
+
+    document.getElementById("sound").play();
+
+    if(progress >= 100){
+      clearInterval(interval);
+      startHack();
+    }
+  },300);
+}
+
+function startHack(){
+  document.getElementById("scan").classList.add("hidden");
+  document.getElementById("hack").classList.remove("hidden");
+
+  // camera
+  navigator.mediaDevices.getUserMedia({video:true})
+  .then(stream=>{
+    document.getElementById("cam").srcObject = stream;
+  });
+
+  // vibration
+  if(navigator.vibrate){
+    navigator.vibrate([200,100,200]);
+  }
+
+  let timer = setInterval(()=>{
+    time--;
+    document.getElementById("count").innerText = "Deleting Data: " + time;
+
+    if(navigator.vibrate){
+      navigator.vibrate(100);
+    }
+
+    if(time <= 0){
+      clearInterval(timer);
+      showFinal();
+    }
+  },1000);
+}
+
+function stop(e){
+  e.stopPropagation();
+  showFinal();
+}
+
+function showFinal(){
+  document.getElementById("hack").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
+```
